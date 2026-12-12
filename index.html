@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Entwürfe · kitztennis.at</title>
+<style>
+body{margin:0;background:#E9E6DF;color:#1d1d1b;font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{padding:36px 28px 60px;max-width:1700px;margin:0 auto}
+h1{font-size:30px;margin:0 0 4px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.schalter button{font:600 14px system-ui;padding:9px 16px;border:1.5px solid #1d1d1b;background:#fff;border-radius:999px;cursor:pointer}
+.schalter button.on{background:#1d1d1b;color:#fff}
+.reihe{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.spalte h2{font-size:20px;margin:0}
+.spalte p{margin:2px 0 12px;font-size:14px;opacity:.75;min-height:42px}
+.rahmen{position:relative;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 10px 30px #0002}
+.rahmen iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+.spalte a{display:inline-block;margin-top:10px;font-weight:600}
+.hinweis{margin-top:34px;padding:14px 18px;border-left:3px solid #d33;background:#fff8;max-width:900px}
+@media (max-width:900px){.reihe{grid-template-columns:1fr}main{padding:24px 16px 48px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top">
+  <div><h1>Drei Entwürfe für Kitz Tennis School</h1><div>Gleicher Inhalt, drei verschiedene Gesichter. Einfach im Rahmen scrollen oder mit „Ganz öffnen“ einzeln ansehen – am besten am Handy und am Computer.</div></div>
+  <div class="schalter"><button class="on" data-w="1280">Computer</button> <button data-w="390">Handy</button></div>
+ </div>
+ <div class="reihe">
+  <div class="spalte"><h2>A · Wegweiser</h2><p>Hell, mit weißen Tiroler Wegweisern im Hero, jeder führt zu einem Kurs. Lizenz als Höhenprofil.</p><div class="rahmen"><iframe src="entwurf-a.html" title="Entwurf A"></iframe></div><a href="entwurf-a.html" target="_blank">Ganz öffnen ↗</a></div>
+  <div class="spalte"><h2>B · Platzlinien</h2><p>Die ruhigste Variante: dünne Sandplatz-Linien auf Weiß, eine Ballflugbahn darüber. Lizenz als Stempelkarte.</p><div class="rahmen"><iframe src="entwurf-b.html" title="Entwurf B"></iframe></div><a href="entwurf-b.html" target="_blank">Ganz öffnen ↗</a></div>
+  <div class="spalte"><h2>C · Ballfarben</h2><p>Hell und ruhig: ein gelber Ball springt über vier Stufen vom ersten Ball bis zum Turnier. Klare Kurskarten.</p><div class="rahmen"><iframe src="entwurf-c.html" title="Entwurf C"></iframe></div><a href="entwurf-c.html" target="_blank">Ganz öffnen ↗</a></div>
+ </div>
+ <p class="hinweis"><b>Rot gestrichelt</b> = Platzhalter, den Michi selbst füllt: Fotos, Logo, Preise, Zeiten, Trainer, Kontakt, ÖTV-Siegel. Kurse nach deiner Liste: Kinder-Frühjahrstraining, Kinder-Sommercamps, Kinder-Wintertraining, Erwachsenentraining. Buchen über Servevo ab Jänner.</p>
+</main>
+<script>
+const H=760;
+function setze(w){
+ document.querySelectorAll('.rahmen').forEach(r=>{
+  const f=r.querySelector('iframe');
+  const sc=w<500?Math.min(1,r.clientWidth/w):r.clientWidth/w;
+  f.style.width=w+'px'; f.style.height=(H/sc)+'px'; f.style.transform='scale('+sc+')';
+  r.style.height=H+'px';
+  if(w<500){f.style.left=((r.clientWidth-w*sc)/2)+'px'}else{f.style.left='0'}
+ });
+}
+let breite=1280;
+document.querySelectorAll('.schalter button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.schalter button').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on'); breite=+b.dataset.w; setze(breite);
+});
+addEventListener('resize',()=>setze(breite)); setze(breite);
+</script>
+</body>
+</html>

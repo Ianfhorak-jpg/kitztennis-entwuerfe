@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf A, Wegweiser | Kitz Tennis School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zirbe:#1F3D33; --gletscher:#EEF2EF; --weg:#F2C318; --mark:#C8102E; --fels:#4A5851;
+  --ink:#16251F; --linie:#C9D3CD; --hell:#C9D6CF;
+  --b:#D8332B; --i:#E8892B; --u:#3E9B4A; --a:#DDE03E;
+  --kond:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--gletscher);color:var(--zirbe);font:400 18px/1.6 "Instrument Sans",system-ui,sans-serif;font-kerning:normal;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--kond);font-stretch:75%;font-weight:700;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;hyphens:manual}
+p,li,dd,dt,summary+p{hyphens:manual;-webkit-hyphens:manual;text-wrap:pretty;font-kerning:normal}
+body p,body li{max-width:65ch}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--zirbe);outline-offset:3px}
+footer a:focus-visible{outline-color:var(--weg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.ph{outline:2px dashed #d33;outline-offset:3px}
+.btn{display:inline-block;background:var(--weg);color:var(--ink);font:700 18px/1.2 var(--kond);font-stretch:75%;padding:13px 22px;text-decoration:none;border-radius:3px;white-space:nowrap}
+.btn:hover{background:#ffd84a}
+.btn.zweit{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.zweit:hover{background:#1f3d3312}
+
+.kurz{display:none}
+/* Kopf */
+header{position:sticky;top:0;z-index:40;background:#fff;color:var(--zirbe);border-bottom:2px solid var(--zirbe)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:72px}header .wrap>.btn{order:9;margin-left:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo svg{flex:none}
+.logo b{display:block;font:700 22px/1 var(--kond);font-stretch:75%}
+.logo small{display:block;font:400 15px/1.2 "Instrument Sans";color:var(--fels)}
+nav{display:flex;align-items:center;gap:26px;margin-left:auto;font:400 16px "Instrument Sans"}
+nav a{text-decoration:none;padding:6px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.lang{font:400 15px "Instrument Sans";color:var(--fels)}
+.lang b{color:var(--zirbe)}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:3px;background:transparent;color:var(--zirbe);cursor:pointer;padding:0;flex:none}
+.burger span{display:block;width:24px;height:3px;background:currentColor;margin:5px auto;border-radius:1px}
+
+/* Hero */
+.hero{background:#fff;color:var(--zirbe);position:relative;padding:56px 0 110px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,96px);line-height:1.08;letter-spacing:-.015em}
+.hero .kurz{max-width:34em;font-size:22.5px;line-height:1.5;color:var(--fels);margin:26px 0 32px}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+.berg{position:absolute;left:0;bottom:-1px;width:100%;height:56px;display:block}
+
+.stand{position:relative;padding:34px 24px 16px;min-height:520px;display:flex;flex-direction:column}
+.stand .hint{position:relative;margin-top:auto;padding:50px 4px 0;font:400 15px/1.35 "Instrument Sans";color:var(--fels);max-width:none}
+.stand .foto{position:absolute;inset:0;background:#E6ECE8;overflow:hidden}
+.stand .foto svg{position:absolute;left:0;bottom:0;width:100%;height:62%}
+.schilder{position:relative}
+.schilder ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;position:relative}
+.pfosten{position:absolute;left:50%;top:-10px;bottom:-30px;width:22px;margin-left:-11px;background:#C3CFC8;border-right:6px solid #9AAAA1;border-radius:4px 4px 0 0}
+.band{position:absolute;left:0;right:-6px;top:0;height:21px;display:flex;flex-direction:column}
+.band i{flex:1;display:block}
+.band i:nth-child(odd){background:var(--mark)}
+.band i:nth-child(even){background:#fff}
+.schilder li{position:relative;margin:0}
+.schild{display:block;position:relative;isolation:isolate;background:var(--zirbe);color:var(--zirbe);text-decoration:none;width:82%;padding:13px 20px 14px 50px;transform:rotate(var(--r,0deg));transform-origin:var(--o,100% 50%)}
+.schild b{display:block;font:700 28px/1.1 var(--kond);font-stretch:75%}
+.schild span{display:block;font:400 16px/1.35 "Instrument Sans";margin-top:3px}
+.schild::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff}
+.schild.l::before{clip-path:polygon(35px 2px,calc(100% - 2px) 2px,calc(100% - 2px) calc(100% - 2px),35px calc(100% - 2px),3px 50%)}
+.schild.r::before{clip-path:polygon(2px 2px,calc(100% - 35px) 2px,calc(100% - 3px) 50%,calc(100% - 35px) calc(100% - 2px),2px calc(100% - 2px))}
+.schild:hover::before{background:var(--gletscher)}
+.schild.l{clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%);--r:-1.2deg}
+.schild.r{margin-left:auto;padding:13px 52px 14px 22px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,0 100%);--r:.9deg;--o:0 50%}
+.schild:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.schild:focus-visible{outline:3px solid var(--zirbe);outline-offset:3px}
+
+@keyframes haengen{from{opacity:0;transform:translateY(-16px) rotate(calc(var(--r) * -5))}to{opacity:1;transform:rotate(var(--r))}}
+@media (prefers-reduced-motion:no-preference){
+  .schild{animation:haengen .7s cubic-bezier(.2,.8,.3,1) both}
+  .schilder li:nth-child(2) .schild{animation-delay:.12s}
+  .schilder li:nth-child(3) .schild{animation-delay:.24s}
+  .schilder li:nth-child(4) .schild{animation-delay:.36s}
+}
+
+/* Abschnitte */
+section{padding:92px 0}
+h2{font-size:clamp(35px,4.4vw,44px);letter-spacing:-.015em;margin-bottom:16px}
+.lead{max-width:34em;color:var(--fels)}
+
+/* Kurse */
+.kurse{margin-top:40px;border-top:3px solid var(--zirbe)}
+.kurs{display:grid;grid-template-columns:minmax(0,2.1fr) repeat(4,minmax(0,.8fr)) auto;gap:20px 24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--linie)}
+.kurs h3{font-size:28px}
+.kurs .btn{background:transparent;box-shadow:inset 0 0 0 2px var(--zirbe);color:var(--zirbe)}
+.kurs .btn:hover{background:var(--zirbe);color:#fff}
+.kurs .eng{font:400 15px/1.2 "Instrument Sans";color:var(--fels);margin-top:6px}
+.kurs .sub{color:var(--fels);font-size:16px;line-height:1.4;margin-top:6px;max-width:24em}
+.kurs dl{margin:0}
+.kurs dt{font:400 15px/1.2 "Instrument Sans";color:var(--fels);margin-bottom:4px}
+.kurs dd{margin:0;font-variant-numeric:tabular-nums;font:700 18px/1.25 "Instrument Sans"}
+
+/* Schritte */
+.schritte{background:#fff;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:72px 0}
+.schritte h2{margin-bottom:44px}
+.schritte ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px}
+.schritte li{border-top:2px solid var(--zirbe);padding-top:22px;position:relative}
+.schritte li b{position:absolute;top:-19px;left:0;width:36px;height:36px;border-radius:50%;background:var(--zirbe);color:#fff;font:700 22px/36px var(--kond);font-stretch:75%;text-align:center}
+.schritte strong{display:block;font:700 22.5px/1.15 var(--kond);font-stretch:75%;margin-bottom:6px}
+.schritte li span{color:var(--fels);font-size:17px;line-height:1.45;display:block;max-width:16em}
+
+/* Lizenz */
+.lizenz-kopf{display:grid;grid-template-columns:1.2fr 1fr;gap:16px 48px;align-items:end}
+.lizenz-kopf h2{margin-bottom:0}
+.lizenz-kopf .lead{margin:0}
+.check{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.check li{position:relative;padding:16px 20px 0 34px;border-top:3px solid var(--zirbe);margin-right:12px;font-size:17px;line-height:1.45}
+.check li::before{content:"";position:absolute;left:4px;top:18px;width:11px;height:20px;border:solid var(--zirbe);border-width:0 4px 4px 0;transform:rotate(40deg) scale(.7);transform-origin:50% 50%}
+.profil{position:relative;height:430px;margin-top:36px}
+.profil svg{position:absolute;inset:0;width:100%;height:100%}
+.stationen{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);height:100%}
+.stationen li{padding:0 20px 0 0}
+.stationen li:nth-child(1){padding-top:225px}
+.stationen li:nth-child(2){padding-top:153px}
+.stationen li:nth-child(3){padding-top:81px}
+.stationen li:nth-child(4){padding-top:9px}
+.punkt{display:block;width:16px;height:16px;border-radius:50%;background:var(--c)}
+.stationen h3{font-size:28px;margin:14px 0 2px}
+.stationen .bereich{font:400 16px/1.3 "Instrument Sans";color:#3B4842;margin-bottom:8px}
+.stationen p{font-size:16px;line-height:1.45;max-width:15em}
+
+/* Zitat */
+.zeig{position:relative;padding:22px 0 0;margin-bottom:0;border-bottom:3px solid var(--zirbe)}
+.pfosten2{position:absolute;left:84px;top:0;bottom:-3px;width:22px;background:#C3CFC8;border-right:6px solid #9AAAA1;border-radius:4px 4px 0 0}
+.pfosten2 .band{position:absolute;left:0;right:-6px;top:0;height:15px;display:flex;flex-direction:column}
+.pfosten2 .band i{flex:1}
+.pfosten2 .band i:nth-child(odd){background:var(--mark)}
+.pfosten2 .band i:nth-child(even){background:#fff}
+.zeig blockquote{position:relative;margin:0 0 70px;max-width:1000px;isolation:isolate;background:var(--zirbe);color:var(--zirbe);font:700 clamp(35px,4.6vw,55px)/1.08 var(--kond);font-stretch:75%;padding:46px 120px 50px 56px;clip-path:polygon(0 0,calc(100% - 64px) 0,100% 50%,calc(100% - 64px) 100%,0 100%)}
+.zeig blockquote::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:polygon(2px 2px,calc(100% - 66px) 2px,calc(100% - 4px) 50%,calc(100% - 66px) calc(100% - 2px),2px calc(100% - 2px))}
+
+/* Team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+h2+.team{margin-top:32px}
+.team .portrait{position:relative;aspect-ratio:4/5;background:#E6ECE8;overflow:hidden}
+.team .portrait svg{position:absolute;left:0;bottom:0;width:100%;height:46%}
+.team .portrait p{position:absolute;left:12px;bottom:10px;right:12px;font:400 15px/1.3 "Instrument Sans";color:var(--fels)}
+.team h3{font-size:28px;margin:20px 0 6px}
+#team h2{margin-top:44px}
+.team .txt{color:var(--fels);max-width:24em;display:inline-block}
+
+/* FAQ */
+.faq{padding-top:0}
+.faq .wrap{max-width:880px}
+details{border-bottom:1px solid var(--linie)}
+details:first-of-type{border-top:3px solid var(--zirbe);margin-top:34px}
+summary{text-wrap:balance;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font:700 28px/1.15 var(--kond);font-stretch:75%}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:var(--zirbe);color:#fff;font:700 24px/34px var(--kond);font-stretch:75%;text-align:center}
+details[open] summary::after{content:"\2013"}
+details p{padding:0 0 22px;max-width:36em;color:var(--fels)}
+details p.ph{display:block;margin:0 0 22px;padding:10px 12px}
+
+/* Fuß */
+footer{background:var(--zirbe);color:#fff;padding:76px 0 150px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
+footer h2{font-size:35px;margin-bottom:16px;color:#fff}
+.karte{position:relative;height:200px;background:#274A3E;overflow:hidden;margin-bottom:16px}
+.karte svg{position:absolute;inset:0;width:100%;height:100%}
+.karte span{position:absolute;left:12px;bottom:10px;font:400 15px "Instrument Sans";color:#DCE6E0}
+footer p{color:#DCE6E0;max-width:26em}
+.recht{margin-top:56px;padding-top:22px;border-top:1px solid #ffffff2e;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:var(--hell)}
+.recht a{text-underline-offset:4px}
+
+.siegel{position:fixed;right:18px;bottom:18px;z-index:50;width:104px;height:104px;border-radius:50%;background:#fff;border:4px solid var(--zirbe);color:var(--zirbe);display:flex;align-items:center;justify-content:center;text-align:center;font:700 15px/1.1 var(--kond);font-stretch:75%;padding:10px}
+
+@media (max-width:1020px){
+  .kurs{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px}
+  .kurs .titel{grid-column:1/-1}
+  .kurs .btn{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:860px){
+  html{scroll-padding-top:76px}
+  header .wrap{gap:8px;padding:0 16px}
+  .logo svg{width:36px;height:36px}
+  .logo b{font-size:20px}
+  .logo small{font-size:12px}
+  .burger{display:block}
+  header .wrap>.btn{order:0;margin-left:auto;font-size:16px;padding:9px 12px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 24px 22px;border-bottom:2px solid var(--zirbe);margin:0}
+  nav.offen{display:flex}
+  nav a{padding:13px 0;font-size:19px;width:100%}
+  .lang{padding-top:10px}
+  .hero{padding:40px 0 80px}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .berg{height:36px}
+  .stand{min-height:0;padding:30px 16px 16px}
+  .schild{width:88%;padding-left:46px}
+  .schild.r{padding:13px 48px 14px 18px}
+  .schild b{font-size:25px}
+  section{padding:64px 0}
+  .schritte{padding:56px 0}
+  .schritte ol{grid-template-columns:1fr 1fr;gap:44px 24px}
+  .lizenz-kopf{grid-template-columns:1fr;gap:16px}
+  .check{grid-template-columns:1fr;margin-top:28px}
+  .check li{margin-right:0;padding-bottom:14px}
+  .profil{height:auto;margin-top:40px}
+  .profil svg{display:none}
+  .stationen{display:block;border-left:4px solid var(--zirbe);margin-left:16px}
+  .stationen li{padding:0 0 30px 26px !important;position:relative}
+  .stationen li:nth-child(2){margin-left:14px}
+  .stationen li:nth-child(3){margin-left:28px}
+  .stationen li:nth-child(4){margin-left:42px;padding-bottom:0 !important}
+  .punkt{position:absolute;left:-10px;top:5px}
+  .stationen h3{margin-top:0;padding-top:2px}
+  .stationen p{max-width:none}
+  .pfosten2{left:40px}
+  .zeig blockquote{margin-bottom:52px;padding:34px 74px 36px 26px;clip-path:polygon(0 0,calc(100% - 38px) 0,100% 50%,calc(100% - 38px) 100%,0 100%)}
+  .zeig blockquote::before{clip-path:polygon(2px 2px,calc(100% - 40px) 2px,calc(100% - 4px) 50%,calc(100% - 40px) calc(100% - 2px),2px calc(100% - 2px))}
+  .team{grid-template-columns:1fr;gap:36px}
+  .team .portrait{aspect-ratio:16/10}
+  .fgrid{grid-template-columns:1fr;gap:40px}
+  footer{padding:60px 0 150px}
+  .siegel{width:84px;height:84px;font-size:13px;right:12px;bottom:12px}
+}
+@media (max-width:480px){
+  .voll{display:none}.kurz{display:inline}
+  header .wrap{gap:12px}
+  .logo small{display:none}
+  header .wrap>.btn{padding:9px 14px}
+}
+@media (max-width:560px){
+  .schritte ol{grid-template-columns:1fr}
+  .kurs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kurs h3{font-size:32px}
+  .kurs dt{font-size:16px}
+  .kurs dd{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo ph" href="#" aria-label="Kitz Tennis School, Startseite">
+   <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#1F3D33"/><path d="M5 33 L17 12 L22 20 L27 10 L39 33Z" fill="#EEF2EF"/><circle cx="31" cy="28" r="7" fill="#DDE03E" stroke="#1F3D33" stroke-width="1.2"/><path d="M25.4 24.6C28 27 28 29 25.4 31.4M36.6 24.6C34 27 34 29 36.6 31.4" fill="none" stroke="#1F3D33" stroke-width="1.2"/></svg>
+   <span><b>Kitz Tennis School</b><small>Kirchberg in Tirol</small></span>
+  </a>
+  <a class="btn ph" href="#"><span class="voll">Training buchen</span><span class="kurz">Buchen</span></a>
+  <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><span></span><span></span><span></span></button>
+  <nav id="menue" aria-label="Hauptmenü">
+   <a href="#kurse">Kurse</a><a href="#lizenz">Lizenz</a><a href="#team">Über uns</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
+   <span class="lang"><b>DE</b>|EN</span>
+  </nav>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Kitz Tennis.<br>Be ready to win.</h1>
+   <p class="kurz">Tennis lernen in Kirchberg in Tirol, im Sommer auf dem Freiplatz und im Winter in der Halle. Von den ersten Bällen bis zum ersten Turnier.</p>
+   <div class="btns"><a class="btn ph" href="#">Training buchen</a><a class="btn zweit" href="#lizenz">Lizenz ansehen</a></div>
+  </div>
+
+  <div class="stand">
+   <div class="foto ph">
+    <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200V120L60 60L110 100L190 20L260 90L310 50L400 120V200Z" fill="#D3DDD7"/><path d="M0 200V150L80 105L150 150L230 95L320 150L400 115V200Z" fill="#BFCDC5"/></svg>
+   </div>
+   <div class="schilder">
+    <span class="pfosten" aria-hidden="true"><span class="band"><i></i><i></i><i></i></span></span>
+    <ul>
+    <li><a class="schild l" href="#kurse"><b>Frühjahr</b><span>Kinder, <span class="ph" style="display:inline">ab&nbsp;April</span></span></a></li>
+    <li><a class="schild r" href="#kurse"><b>Sommercamp</b><span>Kinder, <span class="ph" style="display:inline">Juli–August</span></span></a></li>
+    <li><a class="schild l" href="#kurse"><b>Winter</b><span>Kinder, <span class="ph" style="display:inline">Oktober–März</span></span></a></li>
+    <li><a class="schild r" href="#kurse"><b>Erwachsene</b><span>Training, ganzjährig</span></a></li>
+    </ul>
+   </div>
+   <p class="hint">Foto folgt: Kinder beim Training vor der Bergkulisse</p>
+  </div>
+ </div>
+ <svg class="berg" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56V38L120 20L210 34L350 6L470 30L560 16L700 46L830 12L940 32L1070 8L1200 36L1310 20L1440 40V56Z" fill="#EEF2EF"/><path d="M0 38L120 20L210 34L350 6L470 30L560 16L700 46L830 12L940 32L1070 8L1200 36L1310 20L1440 40" fill="none" stroke="#1F3D33" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+</div>
+
+<main>
+<section id="kurse">
+ <div class="wrap">
+  <h2>Das ganze Jahr auf dem Platz</h2>
+  <p class="lead">Vier Angebote für Kinder, Jugendliche und Erwachsene. Gebucht wird online.</p>
+  <div class="kurse">
+   <article class="kurs">
+    <div class="titel"><h3>Kinder-Früh&shy;jahrs&shy;training</h3><p class="eng">Spring Start</p><p class="sub">Für Kinder und Jugendliche</p></div>
+    <dl><dt>Zeitraum</dt><dd class="ph">April–Juni</dd></dl>
+    <dl><dt>Alter</dt><dd class="ph">6–16&nbsp;Jahre</dd></dl>
+    <dl><dt>Gruppe</dt><dd class="ph">max.&nbsp;6&nbsp;Kinder</dd></dl>
+    <dl><dt>Preis</dt><dd class="ph">€&nbsp;___</dd></dl>
+    <a class="btn ph" href="#">Training buchen</a>
+   </article>
+   <article class="kurs">
+    <div class="titel"><h3>Kinder-Sommer&shy;camps</h3><p class="eng">Summer Camp</p><p class="sub">Auf den Freiplätzen</p></div>
+    <dl><dt>Zeitraum</dt><dd class="ph">Juli–August</dd></dl>
+    <dl><dt>Alter</dt><dd class="ph">6–16&nbsp;Jahre</dd></dl>
+    <dl><dt>Gruppe</dt><dd class="ph">max.&nbsp;__&nbsp;Kinder</dd></dl>
+    <dl><dt>Preis</dt><dd class="ph">€&nbsp;___</dd></dl>
+    <a class="btn ph" href="#">Training buchen</a>
+   </article>
+   <article class="kurs">
+    <div class="titel"><h3>Kinder-Winter&shy;training</h3><p class="eng">Winter Camp</p><p class="sub">In der Halle</p></div>
+    <dl><dt>Zeitraum</dt><dd class="ph">Oktober–März</dd></dl>
+    <dl><dt>Alter</dt><dd class="ph">6–16&nbsp;Jahre</dd></dl>
+    <dl><dt>Gruppe</dt><dd class="ph">max.&nbsp;6&nbsp;Kinder</dd></dl>
+    <dl><dt>Preis</dt><dd class="ph">€&nbsp;___</dd></dl>
+    <a class="btn ph" href="#">Training buchen</a>
+   </article>
+   <article class="kurs">
+    <div class="titel"><h3>Erwachsenen&shy;training</h3><p class="eng">Adult Academy</p><p class="sub">Einzel&shy;training, Gruppen, Cardio Tennis und Angebote für Gäste</p></div>
+    <dl><dt>Zeitraum</dt><dd>ganzjährig</dd></dl>
+    <dl><dt>Alter</dt><dd>Erwachsene</dd></dl>
+    <dl><dt>Gruppe</dt><dd class="ph">__&nbsp;Personen</dd></dl>
+    <dl><dt>Preis</dt><dd class="ph">€&nbsp;___</dd></dl>
+    <a class="btn ph" href="#">Training buchen</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<div class="schritte">
+ <div class="wrap">
+  <h2>In vier Schritten aufs Feld</h2>
+  <ol>
+   <li><b>1</b><strong>Kurs wählen</strong><span>Welches Angebot passt zu dir oder deinem Kind?</span></li>
+   <li><b>2</b><strong>Online buchen</strong><span>Den Termin direkt über Servevo reservieren.</span></li>
+   <li><b>3</b><strong>Ab auf den Platz</strong><span>Schläger leihen wir bei Bedarf.</span></li>
+   <li><b>4</b><strong>Stufe für Stufe weiter</strong><span>Die Lizenz wächst mit jedem Training.</span></li>
+  </ol>
+ </div>
+</div>
+
+<section id="lizenz">
+ <div class="wrap">
+  <div class="lizenz-kopf">
+   <h2>Die Lizenz „be Ready to win“</h2>
+   <p class="lead">Vier Stufen in den vier Ballfarben von Play and Stay. Wer oben ankommt, spielt Turniere.</p>
+  </div>
+  <div>
+   <ul class="check">
+    <li>Alters- und leistungsgerechtes Training nach ITF Play and Stay</li>
+    <li class="ph">Analoge Lizenz mit __&nbsp;Stufen (B1–A6) zum Stempeln und Sammeln</li>
+    <li>Koordination, Regelkunde, Taktik und mentale Stärke</li>
+    <li>Sommer auf den Freiplätzen, Winter in der Halle</li>
+   </ul>
+  </div>
+
+  <div class="profil">
+   <svg viewBox="0 0 100 430" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 430V233L.7 233L25.7 161L50.7 89L75.7 17L100 17V430Z" fill="#E3EAE6"/>
+    <path d="M.7 233L25.7 161L50.7 89L75.7 17L100 17" fill="none" stroke="#1F3D33" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+   </svg>
+   <ol class="stationen">
+    <li style="--c:var(--b)"><span class="punkt"></span><h3>Beginner</h3><div class="bereich">Stufen B1–B6</div><p>Ballgefühl, Grundschläge, Kleinfeld und erste Spielregeln.</p></li>
+    <li style="--c:var(--i)"><span class="punkt"></span><h3>Intermediate</h3><div class="bereich">Stufen I1–I6</div><p>Rallye, Split-Step, Topspin, Volley und Zählen.</p></li>
+    <li style="--c:var(--u)"><span class="punkt"></span><h3>Upper Intermediate</h3><div class="bereich">Stufen U1–U6</div><p>Großfeld, Platzierung, Smash und Satzspiel.</p></li>
+    <li style="--c:var(--a)"><span class="punkt"></span><h3>Advanced</h3><div class="bereich">Stufen A1–A6</div><p>Turniertennis, Slice, Lob, Taktik und Wettkampfhärte.</p></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section id="team" style="padding-top:20px">
+ <div class="wrap">
+  <div class="zeig">
+   <span class="pfosten2" aria-hidden="true"><span class="band"><i></i><i></i><i></i></span></span>
+   <blockquote>„Nur ein motivierter Trainer kann motivieren!“</blockquote>
+  </div>
+  <h2>Das Trainerteam</h2>
+  <div class="team">
+   <div>
+    <div class="portrait ph"><svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180V110L90 50L170 100L260 30L400 110V180Z" fill="#CFDAD3"/></svg><p>Foto folgt: Porträt</p></div>
+    <h3 class="ph">Michael Schmollmüller</h3><p class="txt ph">Kurztext folgt: Ausbildung, Erfahrung, was ihn antreibt.</p>
+   </div>
+   <div>
+    <div class="portrait ph"><svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180V110L90 50L170 100L260 30L400 110V180Z" fill="#CFDAD3"/></svg><p>Foto folgt: Porträt</p></div>
+    <h3 class="ph">Name folgt</h3><p class="txt ph">Kurztext folgt.</p>
+   </div>
+   <div>
+    <div class="portrait ph"><svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180V110L90 50L170 100L260 30L400 110V180Z" fill="#CFDAD3"/></svg><p>Foto folgt: Porträt</p></div>
+    <h3 class="ph">Name folgt</h3><p class="txt ph">Kurztext folgt.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="wrap">
+  <h2>Häufige Fragen</h2>
+  <details><summary>Was ist im Preis inklusive?</summary><p class="ph">Text folgt, zum Beispiel Platzmiete, Leihschläger und Bälle.</p></details>
+  <details><summary>Was passiert bei Regen?</summary><p class="ph">Text folgt: Halle oder Ersatztermin.</p></details>
+  <details><summary>Welche Ausrüstung brauche ich?</summary><p class="ph">Text folgt: Sportkleidung, Schuhe, Trinkflasche, Leihschläger.</p></details>
+  <details><summary>Wie buche ich über Servevo?</summary><p>Mit dem Button „Training buchen“. Er führt direkt ins Buchungssystem Servevo, dort wählst du Kurs und Termin.</p></details>
+ </div>
+</section>
+</main>
+
+<footer id="kontakt">
+ <div class="wrap">
+  <div class="fgrid">
+   <div>
+    <h2>Anfahrt</h2>
+    <div class="karte ph">
+     <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#4A7566" stroke-width="2"><path d="M-10 150C60 110 120 130 180 100S320 40 410 70"/><path d="M-10 120C60 80 120 100 180 72S320 14 410 44"/><path d="M-10 180C60 140 120 160 180 130S320 70 410 100"/><path d="M-10 90C60 52 120 70 180 46S320 -12 410 18"/><path d="M-10 210C60 170 120 190 180 160S320 100 410 130"/></g></svg>
+     <span>Karte folgt: Klick öffnet Google Maps</span>
+    </div>
+    <p class="ph">Tennisplatz TK Kirchberg, Adresse folgt, 6365 Kirchberg in Tirol</p>
+   </div>
+   <div>
+    <h2>Kontakt</h2>
+    <p class="ph">Telefon folgt<br>E-Mail folgt</p>
+   </div>
+   <div>
+    <h2>Buchen</h2>
+    <p style="margin-bottom:18px">Kurse und Einzelstunden direkt online.</p>
+    <a class="btn ph" href="#">Training buchen</a>
+   </div>
+  </div>
+  <div class="recht"><span>© 2026 Kitz Tennis School, in Kooperation mit dem TK Kirchberg</span><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+ </div>
+</footer>
+
+<div class="siegel ph" title="Platzhalter: echtes ÖTV-Siegel als Datei einsetzen">ÖTV-Siegel folgt</div>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('menue');
+  b.addEventListener('click',function(){
+    var o=n.classList.toggle('offen');
+    b.setAttribute('aria-expanded',o);
+    b.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');
+  });
+  n.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){n.classList.remove('offen');b.setAttribute('aria-expanded','false');}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitz Tennis School: Tennis in Kirchberg in Tirol (Entwurf B, Platzlinien)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* Farben: Kreide als Grund, Tinte, Windschutz; Sand nur im Hero-Platz; Gelb nur als Ball */
+:root{
+  --sand:#B5532F; --ball:#DDE03E; --kreide:#FBFAF6; --linie:#fff;
+  --wind:#1F4D3A; --tinte:#1C1C1A; --leise:#55534c;
+}
+/* Schriftstufen: 18 / 22,5 / 28 / 35 / 44 px. Gewichte: 400 Text, 600 Zwischenebene, 750 Überschrift */
+*{box-sizing:border-box}
+html{scroll-padding-top:90px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--kreide);color:var(--tinte);font:400 18px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%;font-kerning:normal;overflow-wrap:break-word}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:750;margin:0;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;hyphens:manual}
+h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:56px}
+h3{font-size:22.5px;font-weight:600;letter-spacing:0;line-height:1.2}
+p{margin:0 0 1em;max-width:65ch;hyphens:auto;text-wrap:pretty}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ph{outline:2px dashed #d33;outline-offset:3px}
+:focus-visible{outline:3px solid var(--tinte);outline-offset:3px}
+.dunkel :focus-visible{outline-color:#fff}
+a.skip{position:absolute;left:8px;top:-60px;background:var(--tinte);color:#fff;padding:10px 14px;z-index:100}
+a.skip:focus{top:8px}
+
+/* Buttons: Rechteck mit 3-px-Linie wie eine Platzlinie */
+.btn{display:inline-block;background:var(--wind);color:#fff;border:3px solid var(--wind);font:600 17px/1.2 Archivo,sans-serif;padding:12px 22px;text-decoration:none;white-space:nowrap;cursor:pointer;text-align:center}
+.btn.zweit{background:transparent;color:var(--tinte);border-color:var(--tinte)}
+.btn.klein{padding:8px 14px;font-size:16px}
+.dunkel .btn{background:var(--kreide);color:var(--tinte);border-color:var(--kreide)}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:50;background:var(--kreide);border-bottom:3px solid var(--tinte)}
+header .wrap{display:flex;align-items:center;gap:24px;height:76px;position:relative}
+header .btn{padding:9px 18px;font-size:16px;line-height:1.2}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo svg{flex:none}
+.logo b{display:block;font:750 18px/1.05 Archivo,sans-serif;font-stretch:112%}
+.logo small{display:block;font-size:15px;color:var(--leise);margin-top:3px}
+nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:16px}
+nav a{text-decoration:none;padding:6px 0}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--wind)}
+.lang{font-weight:600;font-size:15px;white-space:nowrap}
+.lang a{padding:6px 2px}
+.lang .aus{opacity:.6}
+.kurzt{display:none}
+.menue{display:none;margin-left:auto;width:44px;height:44px;border:0;background:transparent;padding:0;cursor:pointer;align-items:center;justify-content:center}
+
+/* Hero: Platz von oben. Linien und Bahn laufen nie durch das Foto */
+/* Hero: Kreide-Grund, Platzlinien in Sand (2 px), ruhige Tinte-Bahn */
+.hero{background:var(--kreide);color:var(--tinte);padding:28px 2vw 40px}
+.court{position:relative;max-width:1700px;margin:0 auto;height:clamp(620px,42vw,760px);display:grid;
+  grid-template-columns:minmax(0,9fr) minmax(0,41fr) minmax(0,41fr) minmax(0,9fr);
+  grid-template-rows:minmax(0,86fr) minmax(0,14fr);
+  grid-template-areas:". intro foto ." ". . . ."}
+.linien,.flug{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.linien path,.flug path{fill:none;vector-effect:non-scaling-stroke}
+.linien path{stroke:var(--sand);stroke-width:2;stroke-linecap:square}
+.flug path{stroke:var(--tinte);stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 13}
+.hoch{display:none}
+.intro{grid-area:intro;align-self:center;padding:10px 28px;position:relative;z-index:2}
+.kopf h1{font-size:clamp(40px,5vw,96px);font-stretch:100%;color:var(--tinte);line-height:1.04;letter-spacing:-.02em;margin-bottom:14px}
+.kopf .sub{font-size:22.5px;line-height:1.35;margin:0 0 22px;max-width:30ch;hyphens:manual}
+.text p{margin-bottom:20px;hyphens:manual}
+.text .knoepfe{display:flex;gap:12px;flex-wrap:wrap}
+.foto{grid-area:foto;margin:6px 6px 6px 22px;background:#E8E7E1;color:var(--tinte);font-size:15px;line-height:1.4;padding:16px 20px;position:relative;z-index:1}
+.abdruck,.ball{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
+.abdruck{width:30px;height:17px;border-radius:50%;background:rgba(28,28,26,.3)}
+.ball{width:30px;height:30px}
+.a1{left:27%;top:97%}.a2{left:63%;top:97%}.ball{left:94%;top:94%}
+.court{--t1:.65s;--t2:1.5s;--t3:2.26s}
+@media (prefers-reduced-motion:no-preference){
+  .flug{animation:zeichnen 2.4s linear .4s both}
+  .abdruck,.ball{animation:pop .28s ease-out both}
+  .a1{animation-delay:calc(.4s + var(--t1))}
+  .a2{animation-delay:calc(.4s + var(--t2))}
+  .ball{animation-delay:calc(.4s + var(--t3))}
+}
+@keyframes zeichnen{from{clip-path:inset(-20px 100% -20px -20px)}to{clip-path:inset(-20px -20px -20px -20px)}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+/* Abschnitte */
+section{padding:112px 0}
+section.kreide+section.kreide{border-top:3px solid var(--tinte)}
+.dunkel{background:var(--wind);color:#fff}
+
+/* Spielplan-Tabelle */
+.plan{width:100%;border-collapse:collapse;border-top:3px solid var(--tinte);border-bottom:3px solid var(--tinte)}
+.plan th,.plan td{text-align:left;vertical-align:top;padding:24px 16px 24px 0;border-bottom:1px solid rgba(28,28,26,.22);font-weight:400}
+.plan tbody tr:last-child th,.plan tbody tr:last-child td{border-bottom:0}
+.plan thead th{padding:14px 16px 14px 0;font-size:15px;font-weight:600;border-bottom:2px solid var(--tinte)}
+.plan tbody th{width:31%}
+.plan tbody th b{display:block;font:600 22.5px/1.2 Archivo,sans-serif;font-stretch:112%;margin-bottom:4px}
+.plan tbody th .en{font-weight:600;margin-bottom:6px}
+.plan tbody th span{display:block;color:var(--leise);font-size:15px;line-height:1.45;max-width:32ch;text-wrap:pretty}
+.plan td{font-variant-numeric:tabular-nums}
+.plan td.preis{font-size:22.5px;line-height:1.3}
+
+/* Schritte als Aufschlagfelder */
+.schritte{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--tinte)}
+.schritte li{padding:28px 24px 32px;border-left:3px solid var(--tinte)}
+.schritte li:first-child{border-left:0}
+.schritte .nr{display:block;font:750 55px/1 Archivo,sans-serif;font-stretch:112%;margin-bottom:18px}
+.schritte h3{margin-bottom:10px}
+.schritte p{margin:0}
+
+/* Lizenz */
+.lgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.lead{font-size:22.5px;font-weight:600;line-height:1.35;margin:-24px 0 32px}
+.check{list-style:none;margin:0 0 40px;padding:0}
+.check li{position:relative;padding:16px 0 16px 48px;border-top:2px solid rgba(28,28,26,.25)}
+.check li:last-child{border-bottom:2px solid rgba(28,28,26,.25)}
+.check li:before{content:"";position:absolute;left:0;top:19px;width:26px;height:26px;background:var(--wind)}
+.check li:after{content:"";position:absolute;left:9px;top:23px;width:7px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(40deg)}
+.brett{position:relative}
+.karte{position:relative;background:var(--kreide);color:var(--tinte);border:3px solid var(--tinte);padding:0 22px 22px}
+.karte .kk{background:var(--tinte);color:#fff;margin:0 -22px 18px;padding:14px 22px;display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.karte .kk span.ph{font-weight:400;font-size:15px;color:#fff}
+.stufe{margin:18px 0 8px;font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px}
+.stufe i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px var(--tinte)}
+.stempel{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.stempel div{aspect-ratio:1;border:2px dashed #77746b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--tinte)}
+.stempel div.ok{background:var(--tinte);border:2px solid var(--tinte);color:#fff;box-shadow:inset 0 0 0 3px var(--kreide)}
+.c-b{--c:#D9402E}
+.c-i{--c:#E8751A}
+.c-u{--c:#3E9C4B}
+.c-a{--c:var(--ball)}
+
+/* Zitat */
+.zitat{padding:120px 0}
+.zitat blockquote{margin:0;max-width:1000px}
+.zitat blockquote p{max-width:none;margin:0;font:750 clamp(28px,4vw,55px)/1.12 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.015em;text-wrap:balance;hyphens:manual}
+.zitat cite{display:flex;align-items:center;gap:16px;margin-top:36px;font-style:normal;font-size:18px;font-weight:600}
+.zitat cite:before{content:"";width:56px;border-top:3px solid #fff}
+
+/* Team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.portrait{aspect-ratio:4/5;background:#E8E7E1;color:var(--tinte);display:flex;align-items:flex-end;padding:20px;font-size:15px}
+.team h3{margin:28px 0 12px}
+.team p{margin:0;color:var(--leise)}
+
+/* FAQ */
+.faq{max-width:820px}
+details{border-top:3px solid var(--tinte)}
+details:last-of-type{border-bottom:3px solid var(--tinte)}
+summary{text-wrap:balance;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:600;font-size:22.5px;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:400;font-size:35px;line-height:.8}
+details[open] summary:after{content:"\2212"}
+details p{margin:0 0 26px}
+details p.ph{margin:0 0 26px;padding:2px 0}
+
+/* Fuß */
+footer{background:var(--wind);color:#fff;padding:100px 0 170px}
+footer h2{margin-bottom:48px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px}
+.karte-ph{min-height:220px;background:var(--kreide);color:var(--tinte);padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;text-decoration:none;font-size:15px}
+.karte-ph b{font-weight:600;font-size:22.5px;line-height:1.2}
+.dunkel .karte-ph:focus-visible{outline-color:#fff}
+footer h3{margin-bottom:8px}
+footer p{margin-bottom:24px}
+.recht{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:72px;padding-top:22px;border-top:3px solid var(--linie);font-size:15px}
+.siegel{position:fixed;right:16px;bottom:16px;z-index:60;width:128px;height:84px;border-radius:50%;background:#f1f1ec;border:3px solid #b7b7b0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b0001a;font-size:11px;line-height:1.15;font-weight:600;text-align:center}
+.siegel b{font-size:22px;font-weight:750}
+
+/* Handy und Tablet */
+@media (max-width:1040px){
+  header .wrap{gap:12px;height:68px}
+  .menue{display:flex;order:3;margin-left:0}
+  header .btn{margin-left:auto;padding:9px 13px;font-size:15px;line-height:1.2;white-space:nowrap}
+  .logo{flex:0 1 auto;min-width:0;gap:8px}.logo span{max-width:88px}
+  .logo b{font-size:13px}
+  .logo small{display:none}
+  .logo svg{width:38px;height:38px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;background:var(--kreide);border-bottom:3px solid var(--tinte);flex-direction:column;align-items:stretch;gap:0;padding:6px 24px 14px}
+  header.offen nav{display:flex}
+  nav a{padding:14px 0;border-bottom:1px solid rgba(28,28,26,.2);font-size:18px}
+  nav .lang{padding-top:14px}
+  nav .lang a{border:0;display:inline;font-size:15px}
+  .hero{padding:20px 3vw 24px}
+  /* Platz hochkant: Foto vorn, dann Überschrift, Netz, Text */
+  .court{height:clamp(800px,205vw,880px);grid-template-columns:minmax(0,10fr) minmax(0,80fr) minmax(0,10fr);
+    grid-template-rows:minmax(0,28fr) minmax(0,18fr) minmax(0,38fr) minmax(0,16fr);
+    grid-template-areas:". kopf ." ". foto ." ". text ." ". . ."}
+  .quer{display:none}.hoch{display:block}
+  .intro{display:contents}
+  .kopf{grid-area:kopf;padding:14px 0 10px;align-self:start}
+  .kopf .sub{margin:0}
+  .text{grid-area:text}
+  .kopf h1{font-size:clamp(40px,10.4vw,96px)}
+  .kopf .sub{font-size:18px;max-width:30ch}
+  .text{padding:20px 0 0}
+  .text .knoepfe{gap:8px}
+  .text .btn{padding:10px 12px;font-size:16px}
+  .foto{margin:6px;padding:12px 14px}
+  .abdruck{width:24px;height:14px}.ball{width:26px;height:26px}
+  .a1{left:34%;top:96%}.a2{left:70%;top:96%}.ball{left:94%;top:92%}
+  .court{--t1:.82s;--t2:1.68s}
+  section{padding:76px 0}
+  h2{margin-bottom:40px}
+  .zitat{padding:84px 0}
+  .lgrid{grid-template-columns:1fr;gap:56px}
+  .lead{margin-top:-16px}
+  .schritte{grid-template-columns:1fr 1fr}
+  .schritte li:nth-child(3){border-left:0}
+  .schritte li:nth-child(n+3){border-top:3px solid var(--tinte)}
+  .team{grid-template-columns:1fr;gap:40px;max-width:420px}
+  .fgrid{grid-template-columns:1fr}
+  /* Tabelle: pro Kurs eine kompakte Karte, Bezeichnung links, Wert rechts */
+  .plan,.plan tbody,.plan tr,.plan th,.plan td{display:block;width:auto}
+  .plan thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .plan tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:22px 0 20px;border-bottom:3px solid var(--tinte)}
+  .plan tbody tr:last-child{border-bottom:0}
+  .plan tbody th{grid-column:1/-1;padding:0 0 12px;border:0!important;width:auto!important}
+  .plan td{display:block;padding:8px 0;border:0!important}
+  .plan td:before{content:attr(data-l);display:block;font-size:15px;font-weight:600;color:var(--leise);line-height:1.5}
+  .plan td.preis{font-size:18px;line-height:1.6}
+  .plan td.act{grid-column:1/-1;padding:14px 0 0}
+  .plan td.act:before{display:none}
+}
+@media (max-width:520px){
+  .vollt{display:none}.kurzt{display:inline}
+  header .wrap{gap:14px}
+  .wrap{padding:0 20px}
+  header .wrap{padding:0 14px}
+  nav{padding-left:20px;padding-right:20px}
+  .schritte{grid-template-columns:1fr}
+  .schritte li{border-left:0!important;border-top:3px solid var(--tinte)}
+  .schritte li:first-child{border-top:0}
+  
+  .karte{padding:0 14px 16px}
+  .karte .kk{margin:0 -14px 14px;padding:12px 14px;flex-wrap:wrap}
+  .stempel{gap:6px}
+  .stempel div{font-size:15px}
+  .siegel{width:104px;height:68px;font-size:9.5px;right:10px;bottom:10px}
+  .siegel b{font-size:18px}
+  footer{padding-bottom:150px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#kurse">Zum Inhalt springen</a>
+
+<header id="kopf">
+ <div class="wrap">
+  <a class="logo ph" href="#" aria-label="Kitz Tennis School, Startseite">
+   <svg width="46" height="46" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="#1C1C1A"/><path d="M6 32 L17 13 L22 20 L27 11 L38 32Z" fill="#FBFAF6"/><circle cx="31" cy="27" r="7" fill="#DDE03E"/><path d="M26.5 24.2Q30 27 26.5 29.8M35.5 24.2Q32 27 35.5 29.8" fill="none" stroke="#1C1C1A" stroke-width="1.2"/></svg>
+   <span><b>Kitz Tennis School</b><small>Kirchberg in Tirol</small></span>
+  </a>
+  <nav id="menue" aria-label="Hauptmenü">
+   <a href="#kurse">Kurse</a><a href="#lizenz">Lizenz</a><a href="#team">Über uns</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
+   <span class="lang"><a href="#" aria-current="true">DE</a> | <a href="#" class="aus" lang="en" hreflang="en">EN</a></span>
+  </nav>
+  <a class="btn ph" href="#"><span class="vollt">Training buchen</span><span class="kurzt">Buchen</span></a>
+  <button class="menue" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue">
+   <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M1 3h26M1 11h26M1 19h26" stroke="#1C1C1A" stroke-width="3" stroke-linecap="round"/></svg>
+  </button>
+ </div>
+</header>
+
+<main>
+<div class="hero">
+ <div class="court">
+  <!-- Platz quer (Computer): Grundlinien, Aufschlaglinien und Netz, Linien beginnen unter der Kopfleiste -->
+  <svg class="linien quer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M0 0V86 M100 0V86 M9 0V86 M91 0V86 M9 86H91 M50 0V86"/>
+  </svg>
+  <!-- Platz hochkant (Handy) -->
+  <svg class="linien hoch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M0 46H100 M0 84H100"/>
+  </svg>
+
+  <div class="intro">
+  <div class="kopf"><h1>Be ready to win</h1><p class="sub">Tennistraining für Kinder und Erwachsene in Kirchberg in&nbsp;Tirol</p></div>
+  <div class="text">
+   <p>Die Lizenz zum Erfolg: spielerisch, strukturiert und mit klarem Ziel, vom ersten Ballkontakt bis zur Matchfitness.</p>
+   <div class="knoepfe"><a class="btn ph" href="#">Training buchen</a><a class="btn zweit" href="#lizenz">Lizenz ansehen</a></div>
+  </div>
+  </div>
+  <div class="foto ph">Foto folgt: Training auf dem Sandplatz in Kirchberg</div>
+
+  <!-- gepunktete Flugbahn: ein Longline-Ball entlang der Linie, zeichnet sich einmal -->
+  <svg class="flug quer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M3 92 Q14 88.5 27 97 Q45 89 63 97 Q78 90 94 94"/>
+  </svg>
+  <svg class="flug hoch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M5 91 Q20 84 34 96 Q52 87 70 96 Q82 89 94 92"/>
+  </svg>
+  <span class="abdruck a1" aria-hidden="true"></span>
+  <span class="abdruck a2" aria-hidden="true"></span>
+  <svg class="ball" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#DDE03E" stroke="#1C1C1A" stroke-width="2"/><path d="M4 8Q13 15 4 22M26 8Q17 15 26 22" fill="none" stroke="#1C1C1A" stroke-width="2"/></svg>
+ </div>
+</div>
+
+<section class="kreide" id="kurse">
+ <div class="wrap">
+  <h2>Kurse im Spiel&shy;plan</h2>
+  <table class="plan">
+   <caption class="sr">Kurse mit Zeitraum, Alter, Gruppengröße und Preis</caption>
+   <thead><tr><th scope="col">Kurs</th><th scope="col">Zeitraum</th><th scope="col">Alter</th><th scope="col">Gruppe</th><th scope="col">Preis</th><th scope="col"><span class="sr">Buchen</span></th></tr></thead>
+   <tbody>
+    <tr><th scope="row"><b>Kinder-Frühjahrs&shy;training</b><span class="en">Spring Start</span><span>Für Kinder und Jugend</span></th>
+     <td data-l="Zeitraum"><span class="ph">April–Juni</span></td><td data-l="Alter"><span class="ph">6–16&nbsp;Jahre</span></td><td data-l="Gruppe"><span class="ph">bis 6&nbsp;pro Gruppe</span></td><td data-l="Preis" class="preis"><span class="ph">€&nbsp;___</span></td><td class="act"><a class="btn klein ph" href="#">Training buchen</a></td></tr>
+    <tr><th scope="row"><b>Kinder-Sommer&shy;camps</b><span class="en">Summer Camp</span><span>Bei Regen in der Halle</span></th>
+     <td data-l="Zeitraum"><span class="ph">Juli–August</span></td><td data-l="Alter"><span class="ph">Alter folgt</span></td><td data-l="Gruppe"><span class="ph">Gruppengröße folgt</span></td><td data-l="Preis" class="preis"><span class="ph">€&nbsp;___</span></td><td class="act"><a class="btn klein ph" href="#">Training buchen</a></td></tr>
+    <tr><th scope="row"><b>Kinder-Winter&shy;training</b><span class="en">Winter Camp</span><span>In der Halle, Gruppen nach Niveau</span></th>
+     <td data-l="Zeitraum"><span class="ph">Oktober–März</span></td><td data-l="Alter"><span class="ph">Alter folgt</span></td><td data-l="Gruppe"><span class="ph">Gruppengröße folgt</span></td><td data-l="Preis" class="preis"><span class="ph">€&nbsp;___</span></td><td class="act"><a class="btn klein ph" href="#">Training buchen</a></td></tr>
+    <tr><th scope="row"><b>Erwachsenen&shy;training</b><span class="en">Adult Academy</span><span>Einzeltraining, Gruppenstunden, Cardio Tennis und Angebote für Urlaubsgäste</span></th>
+     <td data-l="Zeitraum"><span class="ph">Zeitraum folgt</span></td><td data-l="Alter">Erwachsene</td><td data-l="Gruppe"><span class="ph">Gruppengröße folgt</span></td><td data-l="Preis" class="preis"><span class="ph">ab&nbsp;€&nbsp;__</span></td><td class="act"><a class="btn klein ph" href="#">Training buchen</a></td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="kreide" id="schritte">
+ <div class="wrap">
+  <h2>In vier Schritten zum Training</h2>
+  <ol class="schritte">
+   <li><span class="nr">1</span><h3>Kurs wählen</h3><p>Welcher Kurs passt zu Alter und Können?</p></li>
+   <li><span class="nr">2</span><h3>Online buchen</h3><p>Direkt über Servevo, unser Buchungssystem.</p></li>
+   <li><span class="nr">3</span><h3>Auf den Platz</h3><p>Schläger leihen wir.</p></li>
+   <li><span class="nr">4</span><h3>Stempel sammeln</h3><p>Die Lizenz wächst mit.</p></li>
+  </ol>
+  <a class="btn ph" href="#">Training buchen</a>
+ </div>
+</section>
+
+<section class="kreide" id="lizenz">
+ <div class="wrap lgrid">
+  <div>
+   <h2>Die Lizenz „be&nbsp;Ready to&nbsp;win“</h2>
+   <p class="lead">Jeder Stempel ein&nbsp;Erfolg.</p>
+   <ul class="check">
+    <li>Training nach ITF Play&nbsp;&amp;&nbsp;Stay, passend zu Alter und Können</li>
+    <li><span class="ph">Analoge Lizenz mit __&nbsp;Stufen zum Stempeln und Sammeln</span></li>
+    <li>Koordination, Regelkunde, Taktik und mentale Stärke</li>
+    <li>Vier Ballfarben: Beginner, Intermediate, Upper Intermediate, Advanced</li>
+   </ul>
+   <a class="btn zweit" href="#kurse">Kurse ansehen</a>
+  </div>
+  <div class="brett">
+   <div class="karte">
+    <div class="kk"><span>Lizenz: be Ready to win</span><span class="ph">Name</span></div>
+    <div class="stufe c-b"><i></i>Beginner, rote Bälle</div>
+    <div class="stempel c-b"><div class="ok">B1</div><div class="ok">B2</div><div class="ok">B3</div><div>B4</div><div>B5</div><div>B6</div></div>
+    <div class="stufe c-i"><i></i>Intermediate, orange Bälle</div>
+    <div class="stempel c-i"><div>I1</div><div>I2</div><div>I3</div><div>I4</div><div>I5</div><div>I6</div></div>
+    <div class="stufe c-u"><i></i>Upper Intermediate, grüne Bälle</div>
+    <div class="stempel c-u"><div>U1</div><div>U2</div><div>U3</div><div>U4</div><div>U5</div><div>U6</div></div>
+    <div class="stufe c-a"><i></i>Advanced, gelbe Bälle</div>
+    <div class="stempel c-a"><div>A1</div><div>A2</div><div>A3</div><div>A4</div><div>A5</div><div>A6</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="zitat dunkel">
+ <div class="wrap">
+  <blockquote><p>„Nur ein motivierter Trainer kann motivieren!“</p><cite>Das Leitbild der Kitz Tennis School</cite></blockquote>
+ </div>
+</div>
+
+<section class="kreide" id="team">
+ <div class="wrap">
+  <h2>Das Trainer&shy;team</h2>
+  <div class="team">
+   <div><div class="portrait ph">Foto folgt: Porträt</div><h3 class="ph">Michael Schmollmüller</h3><p class="ph">Kurztext folgt: Ausbildung, Erfahrung, was ihn antreibt.</p></div>
+   <div><div class="portrait ph">Foto folgt: Porträt</div><h3 class="ph">Name Trainer oder Trainerin</h3><p class="ph">Kurztext folgt.</p></div>
+   <div><div class="portrait ph">Foto folgt: Porträt</div><h3 class="ph">Name Trainer oder Trainerin</h3><p class="ph">Kurztext folgt.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="kreide" id="faq">
+ <div class="wrap faq">
+  <h2>Fragen und Ant&shy;worten</h2>
+  <details><summary>Was ist im Preis inklusive?</summary><p class="ph">Antwort folgt, zum Beispiel Platzmiete, Leihschläger und Bälle.</p></details>
+  <details><summary>Was passiert bei Regen?</summary><p class="ph">Antwort folgt: Training in der Halle oder Ersatztermin.</p></details>
+  <details><summary>Welche Ausrüstung brauche ich?</summary><p class="ph">Sportkleidung, Sandplatzschuhe und eine Trinkflasche. Schläger leihen wir gerne.</p></details>
+  <details><summary>Wie buche ich?</summary><p>Über „Training buchen“, direkt im Buchungssystem Servevo.</p></details>
+ </div>
+</section>
+</main>
+
+<footer id="kontakt" class="dunkel">
+ <div class="wrap">
+  <h2>Wir sehen uns am Platz</h2>
+  <div class="fgrid">
+   <a class="karte-ph ph" href="#"><b>Karte folgt: Tennisplätze Kirchberg</b><span>Klick öffnet Google Maps</span></a>
+   <div>
+    <h3>Anfahrt</h3>
+    <p class="ph">Tennisplatz TK Kirchberg<br>Adresse folgt<br>6365 Kirchberg in Tirol</p>
+    <h3>Kontakt</h3>
+    <p class="ph">Telefon folgt<br>E-Mail folgt</p>
+   </div>
+   <div>
+    <h3>Buchen</h3>
+    <p>Kurse und Einzelstunden direkt online.</p>
+    <a class="btn ph" href="#">Training buchen</a>
+   </div>
+  </div>
+  <div class="recht"><span>© 2026 Kitz Tennis School, in Kooperation mit dem TK Kirchberg</span><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+ </div>
+</footer>
+<div class="siegel ph" title="Platzhalter: echtes ÖTV-Siegel als Datei einsetzen">Lizenzierter Club<b>ÖTV</b>Kidstennis</div>
+
+<script>
+(function(){
+  var h=document.querySelector('header'),b=h.querySelector('.menue');
+  function zu(){h.classList.remove('offen');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menü öffnen')}
+  b.addEventListener('click',function(){
+    var o=h.classList.toggle('offen');
+    b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');
+  });
+  h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',zu)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')zu()});
+})();
+</script>
+</body>
+</html>
