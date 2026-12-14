@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Kitztennis School Kirchberg">
+  <!-- Nachbau des Original-Logos (WhatsApp 30.11.2026), Koordinaten am Original gemessen.
+       Änderungen auf Kundenwunsch: Ball gelb statt orange, SCHOOL statt SCHULE. -->
+  <defs>
+    <linearGradient id="kt-schweif" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26271f"/>
+      <stop offset=".55" stop-color="#55564a"/>
+      <stop offset="1" stop-color="#8f9080"/>
+    </linearGradient>
+    <radialGradient id="kt-ball" cx=".36" cy=".32" r=".72">
+      <stop offset="0" stop-color="#F0F45E"/>
+      <stop offset=".55" stop-color="#DDE03E"/>
+      <stop offset="1" stop-color="#B9BC2A"/>
+    </radialGradient>
+  </defs>
+  <!-- Ring: breites Band, schmale Lücke, Haarlinie -->
+  <circle cx="301" cy="298" r="291" fill="#fff"/>
+  <circle cx="301" cy="298" r="283.5" fill="none" stroke="#0a0a08" stroke-width="16"/>
+  <circle cx="301" cy="298" r="272.5" fill="none" stroke="#0a0a08" stroke-width="3"/>
+  <!-- Schweif: grauer Keil unter der Bergkurve -->
+  <path d="M142 308 Q170 306 187 302 Q206 297 220 290 Q242 280 260 270 Q276 261 287 250 Q302 236 313 225 Q317 222 319 223 Q324 238 323 252 Q322 272 322 287 Q333 300 347 312 L142 312 Z" fill="url(#kt-schweif)"/>
+  <path d="M266 307 L334 291 L338 297 L282 308 Z" fill="#dcdcd0"/>
+  <!-- Berge (schwarz) mit geschwungener Unterkante -->
+  <path d="M231 110 L257 151 L324 35 L391 148 A80 80 0 0 0 327 200 C305 228 285 246 267 257 C245 271 215 288 187 295 C165 300 150 299 140 298 Q128 296 133 287 Z" fill="#0a0a08"/>
+  <!-- Schneekappen: innen hell, rechte Seite im Schatten -->
+  <path d="M324 59 L373 142 L342 125 L324 156 L311 135 L301 155 L297 134 L272 150 Z" fill="#f1f1ec"/>
+  <path d="M324 59 L373 142 L342 125 L324 156 Z" fill="#b8b8d0"/>
+  <path d="M330 78 L346 122 L336 116 Z" fill="#e4e4ef"/>
+  <path d="M336 96 L352 124 M330 110 L338 128" stroke="#e9e9f2" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M230 134 L252 170 L236 186 L224 198 L212 190 L193 202 Z" fill="#f1f1ec"/>
+  <path d="M230 134 L252 170 L236 186 Z" fill="#b8b8d0"/>
+  <!-- Ball mit hellem Rand und diagonalen Nähten -->
+  <circle cx="397" cy="239" r="78" fill="#fff"/>
+  <circle cx="397" cy="239" r="72" fill="url(#kt-ball)"/>
+  <path d="M394 168 Q388 222 324 233" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M469 240 Q413 252 399 312" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <!-- Schrift: Oswald 700, Versalhöhen 81 / 66 / 33 wie im Original -->
+  <g font-family="Oswald, 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#0a0a08" text-anchor="middle">
+    <text x="302" y="420" font-size="100" textLength="466" lengthAdjust="spacingAndGlyphs">KITZTENNIS</text>
+    <text x="302" y="500" font-size="81.5" textLength="250" lengthAdjust="spacingAndGlyphs">SCHOOL</text>
+    <text x="302" y="549" font-size="40.7" textLength="188" lengthAdjust="spacingAndGlyphs">KIRCHBERG</text>
+  </g>
+</svg>
